@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deskline — Productivity Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body data-theme="dark">
+<div class="bg-layer" id="bgLayer"></div>
+
+<div class="wrap">
+  <!-- ============ INSTRUMENT PLAQUE HEADER ============ -->
+  <header class="plaque">
+    <div class="brand">
+      <span class="eyebrow">Control Deck</span>
+      <h1>Deskline</h1>
+    </div>
+    <div class="instrument">
+      <div class="weather-chip" id="weatherChip">
+        <span class="wicon">⛅</span>
+        <span class="wtext">
+          <span class="wtemp" id="wTemp">—</span>
+          <span class="wloc" id="wLoc">Locating…</span>
+        </span>
+      </div>
+      <div class="clock-block">
+        <div class="time" id="clockTime">--:--:--</div>
+        <div class="date" id="clockDate">— — —</div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle light and dark theme">🌙</button>
+    </div>
+  </header>
+
+  <!-- ============ DASHBOARD GRID ============ -->
+  <div class="section-label">Today's Tools</div>
+  <div class="grid" id="dashboardGrid">
+
+    <button class="card" data-target="todo">
+      <div class="icon">✓</div>
+      <h3>Todo List</h3>
+      <p class="meta" id="todoMeta">0 tasks pending</p>
+    </button>
+
+    <button class="card" data-target="planner">
+      <div class="icon">▤</div>
+      <h3>Daily Planner</h3>
+      <p class="meta" id="plannerMeta">Plan your hours</p>
+    </button>
+
+    <button class="card" data-target="goals">
+      <div class="icon">◎</div>
+      <h3>Daily Goals</h3>
+      <p class="meta" id="goalsMeta">0 of 0 completed</p>
+    </button>
+
+    <button class="card" data-target="pomodoro">
+      <div class="icon">◷</div>
+      <h3>Pomodoro Timer</h3>
+      <p class="meta" id="pomoMeta">25:00 · Work session</p>
+    </button>
+
+    <button class="card" data-target="motivation">
+      <div class="icon">❝</div>
+      <h3>Motivation</h3>
+      <p class="meta">A quote to work by</p>
+    </button>
+
+  </div>
+</div>
+
+<!-- ============ FEATURE: TODO ============ -->
+<section class="feature-view" id="view-todo">
+  <div class="feature-inner">
+    <div class="feature-header">
+      <button class="back-btn" data-close>←</button>
+      <div>
+        <div class="sub">Tool</div>
+        <h2>Todo List</h2>
+      </div>
+    </div>
+    <div class="input-row">
+      <input type="text" id="todoInput" placeholder="What needs doing today?" maxlength="120">
+      <button class="btn-primary" id="todoAddBtn">Add task</button>
+    </div>
+    <div class="list" id="todoList"></div>
+  </div>
+</section>
+
+<!-- ============ FEATURE: PLANNER ============ -->
+<section class="feature-view" id="view-planner">
+  <div class="feature-inner">
+    <div class="feature-header">
+      <button class="back-btn" data-close>←</button>
+      <div>
+        <div class="sub">Tool</div>
+        <h2>Daily Planner</h2>
+      </div>
+    </div>
+    <div class="list" id="plannerList"></div>
+  </div>
+</section>
+
+<!-- ============ FEATURE: GOALS ============ -->
+<section class="feature-view" id="view-goals">
+  <div class="feature-inner">
+    <div class="feature-header">
+      <button class="back-btn" data-close>←</button>
+      <div>
+        <div class="sub">Tool</div>
+        <h2>Daily Goals</h2>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label"><span id="goalsProgressText">0 of 0 completed</span><span id="goalsProgressPct">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="goalsProgressFill"></div></div>
+    </div>
+    <div class="input-row">
+      <input type="text" id="goalInput" placeholder="Set a goal for today" maxlength="100">
+      <button class="btn-primary" id="goalAddBtn">Add goal</button>
+    </div>
+    <div class="list" id="goalsList"></div>
+  </div>
+</section>
+
+<!-- ============ FEATURE: POMODORO ============ -->
+<section class="feature-view" id="view-pomodoro">
+  <div class="feature-inner">
+    <div class="feature-header">
+      <button class="back-btn" data-close>←</button>
+      <div>
+        <div class="sub">Tool</div>
+        <h2>Pomodoro Timer</h2>
+      </div>
+    </div>
+    <div class="pomo-wrap">
+      <div class="session-label work" id="sessionLabel">Work Session</div>
+      <div class="timer-ring"><div class="timer-display" id="timerDisplay">25:00</div></div>
+      <div class="pomo-controls">
+        <button class="btn-ghost" id="startBtn">Start</button>
+        <button class="btn-ghost" id="pauseBtn">Pause</button>
+        <button class="btn-ghost" id="resetBtn">Reset</button>
+      </div>
+      <div class="pomo-durations" id="pomoDurations">
+        <button data-mins="25" class="active">25 · work</button>
+        <button data-mins="5" data-break="1">5 · break</button>
+        <button data-mins="15" data-break="1">15 · long break</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURE: MOTIVATION ============ -->
+<section class="feature-view" id="view-motivation">
+  <div class="feature-inner">
+    <div class="feature-header">
+      <button class="back-btn" data-close>←</button>
+      <div>
+        <div class="sub">Tool</div>
+        <h2>Motivation</h2>
+      </div>
+    </div>
+    <div class="quote-card">
+      <div class="quote-text" id="quoteText">Loading a quote for you…</div>
+      <div class="quote-author" id="quoteAuthor"></div>
+      <div class="quote-note" id="quoteNote"></div>
+    </div>
+    <div class="quote-actions">
+      <button class="btn-primary" id="newQuoteBtn">New quote</button>
+    </div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
